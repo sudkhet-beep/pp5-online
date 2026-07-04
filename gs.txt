@@ -1,0 +1,936 @@
+// เว็บ ชื่อและค่าสีต่าง ๆ เลือกได้อย่างหลากหลายครับ  https://codepen.io/tagliala/pen/VwwbyVQ
+// แก้ไข รหัสวิชา-รหัสครู-ปีการศึกษา-ภาคเรียน ในบรรทัดที่ 11 
+// หากไม่ต้องการให้บรรทัดที่ไม่ได้ใช้บันทึกคะแนนแสดงในหน้าเว็บ
+// ให้ใส่เครื่องหมาย <!-- หน้า <tr> และใส่เครื่องหมาย --> ต่อท้าย </tr> 
+// ของบรรทัดที่ "ไม่ต้องการ" ให้แสดงในหน้าเว็บ
+// ช่องบรรทัดแสดงคะแนน ก่อนกลางภาค อยู่บรรทัดระหว่าง 87 ถึง 327
+// ช่องบรรทัดแสดงคะแนน หลังกลางภาค อยู่บรรทัดระหว่าง 395 ถึง 635
+function doGet(e) {  
+  return HtmlService.createTemplateFromFile('home').evaluate()
+        .setTitle("อ32101-811-2569-1")
+        .addMetaTag('viewport','width=device-width , initial-scale=1')
+        .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)
+  } 
+  
+  function getCode(code) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var allss =ss.getSheets();  
+  for (var i in allss){
+    var ws =ss.getSheets()[i];
+    var data=ws.getDataRange().getDisplayValues().filter(row=>{
+      return row[1]==code
+      })
+      Logger.log(data)
+    if(data.length>1) break;
+  }
+  
+  var stdCodesList = data.map (function(r) { return r[1]; }); 
+  
+  var stdList = data.map(function(r) { 
+    
+  return [`<table class="table table-bordered mt-3">  
+          <thead class="p-3 mb-2 bd-orange-100 text-black">
+          <tr>
+          <th scope="col" colspan="12"><center><i class="fa-solid fa-cash-register"></i> ข้อมูลผู้เข้าระบบ</center></th>
+          </tr>
+          </thead>
+          <tbody>
+          <!--Start Personal Data-->
+          <tr>
+          <td colspan="12"><center><b>รหัสเข้าระบบ :</b> ${r[1]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>ชื่อ-สกุล :</b> ${r[2]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>ห้อง :</b> ${r[3]}</center></td>
+          </tr>
+          <tr>
+          <td colspan="12"><center><b>เลขที่ :</b> ${r[4]}</center></td>
+          </tr>
+          <tr>
+          <td colspan="12"><center><b>สถานะ :</b> ${r[239]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>ร้อยละของการเข้าเรียน :</b> ${r[240]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>รวมไม่เข้าเรียน (ครั้ง) :</b> ${r[241]}</center></td>
+          </tr>
+          <tr>
+          <td colspan="12"><center><b>ขาด (ครั้ง) :</b> ${r[242]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>ลาป่วย (ครั้ง) :</b> ${r[243]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>ลากิจ (ครั้ง) :</b> ${r[244]}</center></td>
+          </tr>
+          <tr>
+          <td colspan="12"><center><b>หนีเรียน (ครั้ง) :</b> ${r[245]}</center></td>
+          </tr> 
+          <tr>
+          <td colspan="12"><center><b>จำนวนภาระงานยัง "ไม่ผ่าน" ทั้งหมด :</b> ${r[246]}</center></td>
+          </tr> 
+          <!--End Personal Data-->
+
+          <thead class="p-3 mb-2 bd-orange-100 text-black"> 
+        <tr>
+        <th scope="col" ><center>ชื่อเรื่องที่ใช้เก็บคะแนน</center></th>
+        <th scope="col"><center>คะแนน<br>ที่ได้</center></th>
+        <th scope="col"><center>สรุป</center></th>
+        </tr>
+        </thead>
+ 
+<!...เริ่มบรรทัดแสดงคะแนนเก็บก่อนกลางภาค...>
+<!--เริ่ม:ก่อน:A1 -->
+<tr>
+ <td><b>${data[0][5]}</b></td> 
+ <td ><center>${data[0][6]}</center></td>
+ <td><b><center>${data[0][7]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A1 -->
+
+<!--เริ่ม:ก่อน:A2 -->
+<tr>
+ <td><b>${data[0][8]}</b></td> 
+ <td ><center>${data[0][9]}</center></td>
+ <td><b><center>${data[0][10]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A2 -->
+
+<!--เริ่ม:ก่อน:A3 -->
+<tr>
+ <td><b>${data[0][11]}</b></td> 
+ <td ><center>${data[0][12]}</center></td>
+ <td><b><center>${data[0][13]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A3 -->
+
+<!--เริ่ม:ก่อน:A4 -->
+<tr>
+ <td><b>${data[0][14]}</b></td> 
+ <td ><center>${data[0][15]}</center></td>
+ <td><b><center>${data[0][16]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A4 -->
+
+<!--เริ่ม:ก่อน:A5 -->
+<tr>
+ <td><b>${data[0][17]}</b></td> 
+ <td ><center>${data[0][18]}</center></td>
+ <td><b><center>${data[0][19]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A5 -->
+
+<!--เริ่ม:ก่อน:A6 -->
+<tr>
+ <td><b>${data[0][20]}</b></td> 
+ <td ><center>${data[0][21]}</center></td>
+ <td><b><center>${data[0][22]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A6 -->
+
+<!--เริ่ม:ก่อน:A7 -->
+<tr>
+ <td><b>${data[0][23]}</b></td> 
+ <td ><center>${data[0][24]}</center></td>
+ <td><b><center>${data[0][25]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A7 -->
+
+<!--เริ่ม:ก่อน:A8 -->
+<tr>
+ <td><b>${data[0][26]}</b></td> 
+ <td ><center>${data[0][27]}</center></td>
+ <td><b><center>${data[0][28]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A8 -->
+
+<!--เริ่ม:ก่อน:A9 -->
+<tr>
+ <td><b>${data[0][29]}</b></td> 
+ <td ><center>${data[0][30]}</center></td>
+ <td><b><center>${data[0][31]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A9 -->
+
+<!--เริ่ม:ก่อน:A10 -->
+<tr>
+ <td><b>${data[0][32]}</b></td> 
+ <td ><center>${data[0][33]}</center></td>
+ <td><b><center>${data[0][34]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A10 -->
+
+<!--เริ่ม:ก่อน:A11 -->
+<tr>
+ <td><b>${data[0][35]}</b></td> 
+ <td ><center>${data[0][36]}</center></td>
+ <td><b><center>${data[0][37]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A11 -->
+
+<!--เริ่ม:ก่อน:A12 -->
+<tr>
+ <td><b>${data[0][38]}</b></td> 
+ <td ><center>${data[0][39]}</center></td>
+ <td><b><center>${data[0][40]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A12 -->
+
+<!--เริ่ม:ก่อน:A13 -->
+<tr>
+ <td><b>${data[0][41]}</b></td> 
+ <td ><center>${data[0][42]}</center></td>
+ <td><b><center>${data[0][43]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A13 -->
+
+<!--เริ่ม:ก่อน:A14 -->
+<tr>
+ <td><b>${data[0][44]}</b></td> 
+ <td ><center>${data[0][45]}</center></td>
+ <td><b><center>${data[0][46]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A14 -->
+
+<!--เริ่ม:ก่อน:A15 -->
+<tr>
+ <td><b>${data[0][47]}</b></td> 
+ <td ><center>${data[0][48]}</center></td>
+ <td><b><center>${data[0][49]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A15 -->
+
+<!--เริ่ม:ก่อน:A16 -->
+<tr>
+ <td><b>${data[0][50]}</b></td> 
+ <td ><center>${data[0][51]}</center></td>
+ <td><b><center>${data[0][52]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A16 -->
+
+<!--เริ่ม:ก่อน:A17 -->
+<tr>
+ <td><b>${data[0][53]}</b></td> 
+ <td ><center>${data[0][54]}</center></td>
+ <td><b><center>${data[0][55]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A17 -->
+
+<!--เริ่ม:ก่อน:A18 -->
+<tr>
+ <td><b>${data[0][56]}</b></td> 
+ <td ><center>${data[0][57]}</center></td>
+ <td><b><center>${data[0][58]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A18 -->
+
+<!--เริ่ม:ก่อน:A19 -->
+<tr>
+ <td><b>${data[0][59]}</b></td> 
+ <td ><center>${data[0][60]}</center></td>
+ <td><b><center>${data[0][61]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A19 -->
+
+<!--เริ่ม:ก่อน:A20 -->
+<tr>
+ <td><b>${data[0][62]}</b></td> 
+ <td ><center>${data[0][63]}</center></td>
+ <td><b><center>${data[0][64]}</center></b></td>
+ </tr> 
+<!--จบ:ก่อน:A20 -->
+
+<!--เริ่ม:ก่อน:A21 -->
+<tr>
+ <td><b>${data[0][65]}</b></td> 
+ <td ><center>${data[0][66]}</center></td>
+ <td><b><center>${data[0][67]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A21 -->
+
+<!--เริ่ม:ก่อน:A22 -->
+<tr>
+ <td><b>${data[0][68]}</b></td> 
+ <td ><center>${data[0][69]}</center></td>
+ <td><b><center>${data[0][70]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A22 -->
+
+<!--เริ่ม:ก่อน:A23 -->
+<tr>
+ <td><b>${data[0][71]}</b></td> 
+ <td ><center>${data[0][72]}</center></td>
+ <td><b><center>${data[0][73]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A23 -->
+
+<!--เริ่ม:ก่อน:A24 -->
+<tr>
+ <td><b>${data[0][74]}</b></td> 
+ <td ><center>${data[0][75]}</center></td>
+ <td><b><center>${data[0][76]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A24 -->
+
+<!--เริ่ม:ก่อน:A25 -->
+<tr>
+ <td><b>${data[0][77]}</b></td> 
+ <td ><center>${data[0][78]}</center></td>
+ <td><b><center>${data[0][79]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A25 -->
+
+<!--เริ่ม:ก่อน:A26 -->
+<tr>
+ <td><b>${data[0][80]}</b></td> 
+ <td ><center>${data[0][81]}</center></td>
+ <td><b><center>${data[0][82]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A26 -->
+
+<!--เริ่ม:ก่อน:A27 -->
+<tr>
+ <td><b>${data[0][83]}</b></td> 
+ <td ><center>${data[0][84]}</center></td>
+ <td><b><center>${data[0][85]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A27 -->
+
+<!--เริ่ม:ก่อน:A28 -->
+<tr>
+ <td><b>${data[0][86]}</b></td> 
+ <td ><center>${data[0][87]}</center></td>
+ <td><b><center>${data[0][88]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A28 -->
+
+<!--เริ่ม:ก่อน:A29 -->
+<tr>
+ <td><b>${data[0][89]}</b></td> 
+ <td ><center>${data[0][90]}</center></td>
+ <td><b><center>${data[0][91]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A29 -->
+
+<!--เริ่ม:ก่อน:A30 -->
+<tr>
+ <td><b>${data[0][92]}</b></td> 
+ <td ><center>${data[0][93]}</center></td>
+ <td><b><center>${data[0][94]}</center></b></td>
+ </tr>
+<!--จบ:ก่อน:A30 -->
+<!...สิ้นสุดบรรทัดแสดงคะแนนเก็บก่อนกลางภาค...>
+
+<!...เริ่มบรรทัดแสดงคะแนนกลางภาค (ไม่ต้องลบ)...>
+<!--เริ่ม:กลาง:B1-->
+<tr>
+<td><b>${data[0][95]}</b></td>
+<td><center>${data[0][96]}</center></td>
+<td><b><center>${data[0][97]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B1-->
+
+<!--เริ่ม:กลาง:B2-->
+<tr>
+<td><b>${data[0][98]}</b></td>
+<td><center>${data[0][99]}</center></td>
+<td><b><center>${data[0][100]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B2-->
+
+<!--เริ่ม:กลาง:B3-->
+<tr>
+<td><b>${data[0][101]}</b></td>
+<td><center>${data[0][102]}</center></td>
+<td><b><center>${data[0][103]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B3-->
+
+<!--เริ่ม:กลาง:B4-->
+<tr>
+<td><b>${data[0][104]}</b></td>
+<td><center>${data[0][105]}</center></td>
+<td><b><center>${data[0][106]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B4-->
+
+<!--เริ่ม:กลาง:B5-->
+<tr>
+<td><b>${data[0][107]}</b></td>
+<td><center>${data[0][108]}</center></td>
+<td><b><center>${data[0][109]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B5-->
+
+<!--เริ่ม:กลาง:B6-->
+<tr>
+<td><b>${data[0][110]}</b></td>
+<td><center>${data[0][111]}</center></td>
+<td><b><center>${data[0][112]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B6-->
+
+<!--เริ่ม:กลาง:B7-->
+<tr>
+<td><b>${data[0][113]}</b></td>
+<td><center>${data[0][114]}</center></td>
+<td><b><center>${data[0][115]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B7-->
+
+<!--เริ่ม:กลาง:B8-->
+<tr>
+<td><b>${data[0][116]}</b></td>
+<td><center>${data[0][117]}</center></td>
+<td><b><center>${data[0][118]}</center></b></td>
+</tr>
+<!--จบ:กลาง:B8-->
+<!...สิ้นสุดบรรทัดแสดงคะแนนกลางภาค (ไม่ต้องลบ)...>
+
+<!...เริ่มบรรทัดแสดงคะแนนเก็บหลังกลางภาค...>
+<!--เริ่ม:หลัง:C1 -->
+<tr>
+ <td><b>${data[0][119]}</b></td> 
+ <td ><center>${data[0][120]}</center></td>
+ <td><b><center>${data[0][121]}</center></b></td>
+ </tr> 
+<!--จบ:หลัง:C1 -->
+
+<!--เริ่ม:หลัง:C2 -->
+<tr>
+ <td><b>${data[0][122]}</b></td> 
+ <td ><center>${data[0][123]}</center></td>
+ <td><b><center>${data[0][124]}</center></b></td>
+ </tr> 
+<!--จบ:หลัง:C2 -->
+
+<!--เริ่ม:หลัง:C3 -->
+<tr>
+ <td><b>${data[0][125]}</b></td> 
+ <td ><center>${data[0][126]}</center></td>
+ <td><b><center>${data[0][127]}</center></b></td>
+ </tr> 
+<!--จบ:หลัง:C3 -->
+
+<!--เริ่ม:หลัง:C4 -->
+<tr>
+ <td><b>${data[0][128]}</b></td> 
+ <td ><center>${data[0][129]}</center></td>
+ <td><b><center>${data[0][130]}</center></b></td>
+ </tr> 
+<!--จบ:หลัง:C4 -->
+
+<!--เริ่ม:หลัง:C5 -->
+<tr>
+ <td><b>${data[0][131]}</b></td> 
+ <td ><center>${data[0][132]}</center></td>
+ <td><b><center>${data[0][133]}</center></b></td>
+ </tr> 
+<!--จบ:หลัง:C5 -->
+
+<!--เริ่ม:หลัง:C6 -->
+<tr>
+ <td><b>${data[0][134]}</b></td> 
+ <td ><center>${data[0][135]}</center></td>
+ <td><b><center>${data[0][136]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C6 -->
+
+<!--เริ่ม:หลัง:C7 -->
+<tr>
+ <td><b>${data[0][137]}</b></td> 
+ <td ><center>${data[0][138]}</center></td>
+ <td><b><center>${data[0][139]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C7 -->
+
+<!--เริ่ม:หลัง:C8 -->
+<tr>
+ <td><b>${data[0][140]}</b></td> 
+ <td ><center>${data[0][141]}</center></td>
+ <td><b><center>${data[0][142]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C8 -->
+
+<!--เริ่ม:หลัง:C9 -->
+<tr>
+ <td><b>${data[0][143]}</b></td> 
+ <td ><center>${data[0][144]}</center></td>
+ <td><b><center>${data[0][145]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C9 -->
+
+<!--เริ่ม:หลัง:C10 -->
+<tr>
+ <td><b>${data[0][146]}</b></td> 
+ <td ><center>${data[0][147]}</center></td>
+ <td><b><center>${data[0][148]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C10 -->
+
+<!--เริ่ม:หลัง:C11 -->
+<tr>
+ <td><b>${data[0][149]}</b></td> 
+ <td ><center>${data[0][150]}</center></td>
+ <td><b><center>${data[0][151]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C11 -->
+
+<!--เริ่ม:หลัง:C12 -->
+<tr>
+ <td><b>${data[0][152]}</b></td> 
+ <td ><center>${data[0][153]}</center></td>
+ <td><b><center>${data[0][154]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C12 -->
+
+<!--เริ่ม:หลัง:C13 -->
+<tr>
+ <td><b>${data[0][155]}</b></td> 
+ <td ><center>${data[0][156]}</center></td>
+ <td><b><center>${data[0][157]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C13 -->
+
+<!--เริ่ม:หลัง:C14 -->
+<tr>
+ <td><b>${data[0][158]}</b></td> 
+ <td ><center>${data[0][159]}</center></td>
+ <td><b><center>${data[0][160]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C14 -->
+
+<!--เริ่ม:หลัง:C15 -->
+<tr>
+ <td><b>${data[0][161]}</b></td> 
+ <td ><center>${data[0][162]}</center></td>
+ <td><b><center>${data[0][163]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C15 -->
+
+<!--เริ่ม:หลัง:C16 -->
+<tr>
+ <td><b>${data[0][164]}</b></td> 
+ <td ><center>${data[0][165]}</center></td>
+ <td><b><center>${data[0][166]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C16 -->
+
+<!--เริ่ม:หลัง:C17 -->
+<tr>
+ <td><b>${data[0][167]}</b></td> 
+ <td ><center>${data[0][168]}</center></td>
+ <td><b><center>${data[0][169]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C17 -->
+
+<!--เริ่ม:หลัง:C18 -->
+<tr>
+ <td><b>${data[0][170]}</b></td> 
+ <td ><center>${data[0][171]}</center></td>
+ <td><b><center>${data[0][172]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C18 -->
+
+<!--เริ่ม:หลัง:C19 -->
+<tr>
+ <td><b>${data[0][173]}</b></td> 
+ <td ><center>${data[0][174]}</center></td>
+ <td><b><center>${data[0][175]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C19 -->
+
+<!--เริ่ม:หลัง:C20 -->
+<tr>
+ <td><b>${data[0][176]}</b></td> 
+ <td ><center>${data[0][177]}</center></td>
+ <td><b><center>${data[0][178]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C20 -->
+
+<!--เริ่ม:หลัง:C21 -->
+<tr>
+ <td><b>${data[0][179]}</b></td> 
+ <td ><center>${data[0][180]}</center></td>
+ <td><b><center>${data[0][181]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C21 -->
+
+<!--เริ่ม:หลัง:C22 -->
+<tr>
+ <td><b>${data[0][182]}</b></td> 
+ <td ><center>${data[0][183]}</center></td>
+ <td><b><center>${data[0][184]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C22 -->
+
+<!--เริ่ม:หลัง:C23 -->
+<tr>
+ <td><b>${data[0][185]}</b></td> 
+ <td ><center>${data[0][186]}</center></td>
+ <td><b><center>${data[0][187]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C23 -->
+
+<!--เริ่ม:หลัง:C24 -->
+<tr>
+ <td><b>${data[0][188]}</b></td> 
+ <td ><center>${data[0][189]}</center></td>
+ <td><b><center>${data[0][190]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C24 -->
+
+<!--เริ่ม:หลัง:C25 -->
+<tr>
+ <td><b>${data[0][191]}</b></td> 
+ <td ><center>${data[0][192]}</center></td>
+ <td><b><center>${data[0][193]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C25 -->
+
+<!--เริ่ม:หลัง:C26 -->
+<tr>
+ <td><b>${data[0][194]}</b></td> 
+ <td ><center>${data[0][195]}</center></td>
+ <td><b><center>${data[0][196]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C26 -->
+
+<!--เริ่ม:หลัง:C27 -->
+<tr>
+ <td><b>${data[0][197]}</b></td> 
+ <td ><center>${data[0][198]}</center></td>
+ <td><b><center>${data[0][199]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C27 -->
+
+<!--เริ่ม:หลัง:C28 -->
+<tr>
+ <td><b>${data[0][200]}</b></td> 
+ <td ><center>${data[0][201]}</center></td>
+ <td><b><center>${data[0][202]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C28 -->
+
+<!--เริ่ม:หลัง:C29 -->
+<tr>
+ <td><b>${data[0][203]}</b></td> 
+ <td ><center>${data[0][204]}</center></td>
+ <td><b><center>${data[0][205]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C29 -->
+
+<!--เริ่ม:หลัง:C30 -->
+<tr>
+ <td><b>${data[0][206]}</b></td> 
+ <td ><center>${data[0][207]}</center></td>
+ <td><b><center>${data[0][208]}</center></b></td>
+ </tr>
+<!--จบ:หลัง:C30 -->
+<!...สิ้นสุดบรรทัดแสดงคะแนนเก็บหลังกลางภาค...>
+
+<!...เริ่มบรรทัดแสดงคะแนนปลายภาค (ไม่ต้องลบ)...>
+<!--เริ่ม:ปลาย:D1-->
+<tr>
+<td><b>${data[0][209]}</b></td>
+<td><center>${data[0][210]}</center></td>
+<td><b><center>${data[0][211]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D1-->
+
+<!--เริ่ม:ปลาย:D2-->
+<tr>
+<td><b>${data[0][212]}</b></td>
+<td><center>${data[0][213]}</center></td>
+<td><b><center>${data[0][214]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D2-->
+
+<!--เริ่ม:ปลาย:D3-->
+<tr>
+<td><b>${data[0][215]}</b></td>
+<td><center>${data[0][216]}</center></td>
+<td><b><center>${data[0][217]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D3-->
+
+<!--เริ่ม:ปลาย:D4-->
+<tr>
+<td><b>${data[0][218]}</b></td>
+<td><center>${data[0][219]}</center></td>
+<td><b><center>${data[0][220]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D4-->
+
+<!--เริ่ม:ปลาย:D5-->
+<tr>
+<td><b>${data[0][221]}</b></td>
+<td><center>${data[0][222]}</center></td>
+<td><b><center>${data[0][223]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D5-->
+
+<!--เริ่ม:ปลาย:D6-->
+<tr>
+<td><b>${data[0][224]}</b></td>
+<td><center>${data[0][225]}</center></td>
+<td><b><center>${data[0][226]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D6-->
+
+<!--เริ่ม:ปลาย:D7-->
+<tr>
+<td><b>${data[0][227]}</b></td>
+<td><center>${data[0][228]}</center></td>
+<td><b><center>${data[0][229]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D7-->
+
+<!--เริ่ม:ปลาย:D8-->
+<tr>
+<td><b>${data[0][230]}</b></td>
+<td><center>${data[0][231]}</center></td>
+<td><b><center>${data[0][232]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D8-->
+
+<!--เริ่ม:ปลาย:D9-->
+<tr>
+<td><b>${data[0][233]}</b></td>
+<td><center>${data[0][234]}</center></td>
+<td><b><center>${data[0][235]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D9-->
+
+<!--เริ่ม:ปลาย:D10-->
+<tr>
+<td><b>${data[0][236]}</b></td>
+<td><center>${data[0][237]}</center></td>
+<td><b><center>${data[0][238]}</center></b></td>
+</tr>
+<!--จบ:ปลาย:D10-->
+<!...สิ้นสุดบรรทัดแสดงคะแนนปลายภาค (ไม่ต้องลบ)...>
+
+<tbody>
+<thead class="p-3 mb-2 bd-orange-100 text-black">
+<th scope="col" colspan="12"><center><i class="fa-regular fa-thumbs-down"></i> วัน/เดือน/ปี "ไม่เข้าเรียน"<br> 
+ข=ขาด, ป=ลาป่วย, ล=ลากิจ, น=หนีเรียน<br>
+ส=เข้าเรียนสาย, ก=ร่วมกิจกรรมโรงเรียน </center></th>
+</thead>
+
+<!--เริ่มแสดงบรรทัด จำนวนครั้งที่ไม่เข้าเรียน (ลบให้เหลือตามจำนวนคาบที่สอนใน 1 ภาคเรียน)-->
+
+<tr><td><center><b>ครั้งที่ 1</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][247]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 2</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][248]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 3</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][249]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 4</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][250]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 5</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][251]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 6</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][252]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 7</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][253]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 8</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][254]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 9</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][255]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 10</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][256]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 11</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][257]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 12</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][258]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 13</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][259]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 14</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][260]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 15</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][261]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 16</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][262]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 17</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][263]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 18</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][264]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 19</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][265]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 20</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][266]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 21</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][267]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 22</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][268]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 23</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][269]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 24</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][270]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 25</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][271]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 26</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][272]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 27</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][273]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 28</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][274]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 29</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][275]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 30</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][276]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 31</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][277]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 32</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][278]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 33</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][279]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 34</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][280]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 35</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][281]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 36</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][282]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 37</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][283]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 38</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][284]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 39</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][285]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 40</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][286]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 41</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][287]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 42</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][288]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 43</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][289]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 44</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][290]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 45</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][291]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 46</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][292]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 47</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][293]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 48</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][294]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 49</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][295]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 50</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][296]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 51</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][297]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 52</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][298]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 53</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][299]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 54</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][300]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 55</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][301]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 56</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][302]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 57</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][303]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 58</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][304]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 59</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][305]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 60</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][306]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 61</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][307]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 62</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][308]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 63</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][309]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 64</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][310]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 65</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][311]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 66</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][312]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 67</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][313]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 68</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][314]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 69</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][315]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 70</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][316]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 71</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][317]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 72</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][318]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 73</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][319]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 74</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][320]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 75</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][321]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 76</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][322]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 77</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][323]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 78</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][324]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 79</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][325]}</center></td></tr> 
+
+<tr><td><center><b>ครั้งที่ 80</b></center></td><td colspan="10" style="color:red;font-size:15px;"><b><center>${data[0][326]}</center></td></tr> 
+
+<!--สิ้นสุดแสดงบรรทัด จำนวนครั้งที่ไม่เข้าเรียน (ลบให้เหลือตามจำนวนคาบที่สอนใน 1 ภาคเรียน)-->
+
+          </tbody>
+          </table>                   
+          `];
+  });
+  
+  var position = stdCodesList.indexOf(code); 
+  if(position > -1){
+  return stdList[position];
+  } else {
+  return '<center>*ไม่พบรหัสนี้ขอรับ*<br><img src="https://lh5.googleusercontent.com/d/1tu2D2viPPVc5Bzu_SQHKzPvS1W60ZJrc" width="200" height="200"></center>';
+    } 
+  }
+  
+  function getURL(){
+return ScriptApp.getService().getUrl()
+}
+function getLastUpdate(){
+try {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var file = DriveApp.getFileById(ss.getId());
+  var d = file.getLastUpdated();
+  var thaiMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  var day = d.getDate();
+  var month = thaiMonths[d.getMonth()];
+  var year = d.getFullYear() + 543;
+  var hours = d.getHours();
+  var minutes = d.getMinutes();
+  var seconds = d.getSeconds();
+  if(minutes < 10) minutes = '0' + minutes;
+  if(seconds < 10) seconds = '0' + seconds;
+  return day + ' ' + month + ' ' + year + ', ' + hours + ':' + minutes + ':' + seconds;
+} catch (err) {
+  // สำรองเผื่อกรณีสิทธิ์เข้าถึง DriveApp ติดขัด ให้ใช้ระบบตัวบันทึก Properties ตามเดิม
+  var props = PropertiesService.getScriptProperties();
+  var saved = props.getProperty('lastImportDate');
+  if(!saved) return 'ยังไม่มีการนำเข้าข้อมูล';
+  var d = new Date(saved);
+  var thaiMonths = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  var day = d.getDate();
+  var month = thaiMonths[d.getMonth()];
+  var year = d.getFullYear() + 543;
+  var hours = d.getHours();
+  var minutes = d.getMinutes();
+  var seconds = d.getSeconds();
+  if(minutes < 10) minutes = '0' + minutes;
+  if(seconds < 10) seconds = '0' + seconds;
+  return day + ' ' + month + ' ' + year + ', ' + hours + ':' + minutes + ':' + seconds;
+}
+}
